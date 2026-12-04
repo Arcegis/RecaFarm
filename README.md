@@ -1,2 +1,2 @@
-# KiwiFarm
+# RecaFarm
 Resets &amp; gold tracking addon for World of Warcraft.
