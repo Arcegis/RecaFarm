@@ -476,10 +476,10 @@ end
 -- dialogs
 do
 	local DUMMY = function() end
-	StaticPopupDialogs["KIWIFARM_DIALOG"] = { timeout = 0, whileDead = 1, hideOnEscape = 1, button1 = ACCEPT, button2 = CANCEL }
+	StaticPopupDialogs["RecaFarm_DIALOG"] = { timeout = 0, whileDead = 1, hideOnEscape = 1, button1 = ACCEPT, button2 = CANCEL }
 
 	function addon:ShowDialog(message, textDefault, funcAccept, funcCancel, textAccept, textCancel)
-		local t = StaticPopupDialogs["KIWIFARM_DIALOG"]
+		local t = StaticPopupDialogs["RecaFarm_DIALOG"]
 		t.OnShow = function (self) if textDefault then (self.editBox or self:GetEditBox()):SetText(textDefault) end; self:SetFrameStrata("TOOLTIP") end
 		t.OnHide = function(self) self:SetFrameStrata("DIALOG")	end
 		t.hasEditBox = textDefault and true or nil
@@ -488,7 +488,7 @@ do
 		t.button2 = funcCancel and (textCancel or CANCEL) or nil
 		t.OnCancel = funcCancel
 		t.OnAccept = funcAccept and function (self) funcAccept( textDefault and (self.editBox or self:GetEditBox()):GetText() ) end or nil
-		StaticPopup_Show ("KIWIFARM_DIALOG")
+		StaticPopup_Show ("RecaFarm_DIALOG")
 	end
 
 	function addon:MessageDialog(message, funcAccept)
@@ -1544,7 +1544,7 @@ local function SetupPluginFrame()
 			self:ShowMenu()
 		end
 	end)
-	Details:InstallPlugin("RAID", 'RecaFarm', iconTexture, Plugin, "DETAILS_PLUGIN_KIWIFARM", 1, C_AddOns.GetAddOnMetadata("RecaFarm", "Author"), versionStr)
+	Details:InstallPlugin("RAID", 'RecaFarm', iconTexture, Plugin, "DETAILS_PLUGIN_RecaFarm", 1, C_AddOns.GetAddOnMetadata("RecaFarm", "Author"), versionStr)
 	Details:RegisterEvent(Plugin, "DETAILS_INSTANCE_ENDRESIZE")
 	Details:RegisterEvent(Plugin, "DETAILS_INSTANCE_SIZECHANGED")
 	Details:RegisterEvent(Plugin, "DETAILS_INSTANCE_STARTSTRETCH")
@@ -1644,8 +1644,8 @@ end)
 -- config cmdline
 -- ============================================================================
 
-SLASH_KIWIFARM1,SLASH_KIWIFARM2 = "/kfarm", "/kiwifarm"
-SlashCmdList.KIWIFARM = function(args)
+SLASH_RecaFarm1,SLASH_RecaFarm2 = "/kfarm", "/RecaFarm"
+SlashCmdList.RecaFarm = function(args)
 	local arg1,arg2,arg3 = strsplit(" ",args,3)
 	arg1, arg2 = strlower(arg1 or ''), strlower(arg2 or '')
 	if arg1 == 'show' then
