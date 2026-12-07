@@ -1644,7 +1644,7 @@ end)
 -- config cmdline
 -- ============================================================================
 
-SLASH_RecaFarm1,SLASH_RecaFarm2 = "/kfarm", "/RecaFarm"
+SLASH_RecaFarm1,SLASH_RecaFarm2 = "/rfarm", "/RecaFarm"
 SlashCmdList.RecaFarm = function(args)
 	local arg1,arg2,arg3 = strsplit(" ",args,3)
 	arg1, arg2 = strlower(arg1 or ''), strlower(arg2 or '')
@@ -1679,23 +1679,23 @@ SlashCmdList.RecaFarm = function(args)
 	elseif arg1 == 'wipestats' then
 		StatsWipeAll( arg2 ~= 'force')
 	else
-		print("Kiwi Farm:")
+		print("reca Farm:")
 		print("  Right-Click to display config menu.")
 		print("  Shift-Click to reset instances.")
 		print("  Click&Drag to move main frame.")
 		print("Commands:")
-		print("  /kfarm show        -- show main window")
-		print("  /kfarm hide        -- hide main window")
-		print("  /kfarm toggle      -- show/hide main window")
-		print("  /kfarm start       -- session start")
-		print("  /kfarm stop        -- session stop")
-		print("  /kfarm finish      -- session finish")
-		print("  /kfarm startstop   -- session start/stop toggle")
-		print("  /kfarm startfinish -- session start/finish toggle")
- 		print("  /kfarm config      -- display config menu")
-		print("  /kfarm minimap     -- toggle minimap icon visibility")
-		print("  /kfarm resetpos    -- reset main window position")
-		print("  /kfarm wipestats [force] -- wipe all statistics")
+		print("  /rfarm show        -- show main window")
+		print("  /rfarm hide        -- hide main window")
+		print("  /rfarm toggle      -- show/hide main window")
+		print("  /rfarm start       -- session start")
+		print("  /rfarm stop        -- session stop")
+		print("  /rfarm finish      -- session finish")
+		print("  /rfarm startstop   -- session start/stop toggle")
+		print("  /rfarm startfinish -- session start/finish toggle")
+ 		print("  /rfarm config      -- display config menu")
+		print("  /rfarm minimap     -- toggle minimap icon visibility")
+		print("  /rfarm resetpos    -- reset main window position")
+		print("  /rfarm wipestats [force] -- wipe all statistics")
 	end
 end
 
@@ -1875,7 +1875,7 @@ do
 		end
 	end
 
-	-- here starts the definition of the KiwiFrame menu
+	-- here starts the definition of the recaFrame menu
 	local stats -- reference to table stats data ( = config.session | config.total | config.zone[key] | config.daily[key] )
 	local stats_duration, stats_goldhour -- last submenu stats data cached
 	local openedFromMain -- was the menu opened from the main window ?
@@ -2528,7 +2528,7 @@ do
 
 	-- menu: main
 	local menuMain = {
-		{ text = L['Kiwi Farm [/kfarm]'], notCheckable = true, isTitle = true },
+		{ text = L['reca Farm [/rfarm]'], notCheckable = true, isTitle = true },
 		{ text = getSessionText, notCheckable = true, func = SessionTogglePause },
 		{ text = L['Session Finish'],     notCheckable = true, disabled = function() return not (session.startTime or session.duration) end, func = setSessionFinish },
 		{ text = L['Reset Instances'],    notCheckable = true, func = ResetInstances },
